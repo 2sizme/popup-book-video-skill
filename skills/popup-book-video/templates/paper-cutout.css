@@ -1,0 +1,109 @@
+:root {
+  --stage-bg: radial-gradient(circle at 50% 24%, #f4f7f2 0%, #c8dfd4 58%, #8fb7a8 100%);
+  --floor-top: #74a38d;
+  --floor-bottom: #4b7864;
+  --floor-front-top: #55866f;
+  --floor-front-bottom: #385c4b;
+  --ink: #223029;
+  --cream: #fff8eb;
+  --accent: #2f6b4f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 760px;
+  height: 480px;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI", "Nunito", Arial, sans-serif;
+}
+
+.stage {
+  position: relative;
+  width: 760px;
+  height: 480px;
+  overflow: hidden;
+  background: var(--stage-bg);
+}
+
+/* Subtle paper grain & soft inner shadow */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(34, 48, 41, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(255, 252, 244, 0.24) 1px, transparent 0);
+  background-size: 16px 16px, 22px 22px;
+  background-position: 0 0, 8px 8px;
+  z-index: 50;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 42px rgba(24, 34, 29, 0.22);
+  z-index: 51;
+}
+
+/* Layered paper hills at bottom */
+.paper-floor {
+  position: absolute;
+  left: -30px;
+  right: -30px;
+  bottom: -10px;
+  height: 112px;
+  background: linear-gradient(180deg, var(--floor-top) 0%, var(--floor-bottom) 100%);
+  border-top: 6px solid var(--cream);
+  box-shadow: 0 -6px 14px rgba(24, 34, 29, 0.22);
+  border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+  z-index: 5;
+}
+
+.paper-floor-front {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  bottom: -14px;
+  height: 76px;
+  background: linear-gradient(180deg, var(--floor-front-top) 0%, var(--floor-front-bottom) 100%);
+  border-top: 5px solid var(--cream);
+  box-shadow: 0 -5px 12px rgba(24, 34, 29, 0.28);
+  z-index: 6;
+}
+
+.label-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  border-radius: 16px;
+  background: #fffaf0;
+  border: 3px solid var(--accent);
+  outline: 4px solid var(--cream);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 8px 16px rgba(24, 34, 29, 0.26);
+  z-index: 30;
+}
+
+svg.scene-svg {
+  position: absolute;
+  inset: 0;
+  width: 760px;
+  height: 480px;
+  z-index: 15;
+  overflow: visible;
+}
